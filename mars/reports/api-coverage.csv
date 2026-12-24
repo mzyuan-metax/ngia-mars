@@ -1,0 +1,16 @@
+category,name,symbol,supported,adaptation,verification
+public_api,init,init(argc argv option),1,MPI_Finalize added in main.cpp,run verified exit code 0
+public_api,readData,readData(option data),1,+64-word padding on bufferH/bufferD,25000 sequences loaded verified
+public_api,clustering,clustering(option data),1,Thrust removed; lineScratch; representH/D double buffer,2990 clusters byte-identical to author result
+public_api,saveResult,saveResult(option data),0change,none,byte-identical result file
+kernel,kernel_filter0,kernel_filter0<entropy kLength tabLen wordStep>,1,64-lane shared-mem group reduction replaces __reduce_add_sync,autotune phase ran all k=8..13 variants
+kernel,kernel_filter1,kernel_filter1<entropy kLength wordStep>,1,none,kLength=14 selected and verified on sample data
+kernel,kernel_dynamic,kernel_dynamic<entropy>,1,line[] stack (8KB) moved to global scratch (4KB/thread private mem cap),25000-sequence alignment byte-identical
+kernel,kernel_update,kernel_update,1,none,cluster update verified (2990 clusters)
+kernel,kernel_compact,kernel_compact,1,new: replaces thrust::copy_if+distance (3 call sites),order-preserving compaction verified via byte-identical results
+device_inline,MakeTable,MakeTable<entropy kLength tabLen wordStep>,1,none,verified via kernel_filter0 runs
+device_inline,k32,k32<entropy>,1,none,verified via kernel_dynamic runs
+makedb_func,parse,parse(argc argv option),1,none,run verified
+makedb_func,makeIndex,makeIndex(option reads),1,none,25000-sequence index verified downstream
+makedb_func,makeData,makeData<2>/makeData<5>,1,none,gene byte-identical; protein synthetic sample run
+makedb_func,makeDB,makeDB(option reads),1,none,byte-identical packed output

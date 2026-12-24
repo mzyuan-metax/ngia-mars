@@ -1,0 +1,29 @@
+{
+  "project": "ngia-mars",
+  "upstream": {
+    "repo": "https://github.com/SIAT-HPCC/gene-sequence-clustering",
+    "commit": "205e2443c0f23a78b1461bcdbd1ce9ca91146ab4",
+    "license": "MIT"
+  },
+  "generated": "2026-12-24",
+  "coverage": {
+    "algorithm_stages": {"supported": 15, "total": 15, "pct": 100.0},
+    "function_api": {"supported": 15, "total": 15, "pct": 100.0},
+    "cli_args": {"supported": 7, "total": 7, "pct": 100.0}
+  },
+  "verification": {
+    "makeDB_gene": {"result": "byte_identical", "ref": "data/gene.packed", "bytes": 13703815, "sequences": 25000, "seconds": 0.07},
+    "cluster_mode0": {"result": "byte_identical", "ref": "data/result.txt", "bytes": 8398466, "clusters": 2990, "seconds": 16.25, "hcr_errors": 0},
+    "cluster_mode1": {"result": "byte_identical", "ref": "data/result.txt", "clusters": 2990, "seconds": 11.10},
+    "platform_probe": {"managed_memory": "pass", "mem_prefetch": "pass", "reduce_add_sync_semantics": "32-lane-group", "warpSize": 64, "sharedMemPerSM": 65536, "maxThreadsPerSM": 2048, "multiProcessorCount": 104, "maxThreadsPerBlock": 1024}
+  },
+  "unsupported": [
+    {"item": "oneAPI variant", "reason": "upstream stopped maintenance", "alternative": "cuda/ tools (equivalent)"},
+    {"item": "Thrust dependency", "reason": "hcThrust generation-gap risk; shallow usage avoidable", "alternative": "cudaMemset + kernel_compact"},
+    {"item": "cudaMallocManaged+Prefetch", "reason": "platform supports it (probe pass) but double-buffer chosen for portability", "alternative": "representH (pinned host) + representD (device)"},
+    {"item": "__reduce_add_sync intrinsic", "reason": "64-lane portability; platform probe shows 32-lane-group semantics", "alternative": "shared-mem group reduction (bit-equivalent)"},
+    {"item": "stack line[2048] (8KB/thread)", "reason": "system private memory cap 4KB/thread (mars.ko pri_mem_sz)", "alternative": "global scratch lineScratch (bit-equivalent)"},
+    {"item": "multi-node MPI", "reason": "not verified (control plane is host-int only; should work)", "alternative": "single-node multi-process verified (-n 2)"},
+    {"item": "one-process-per-GPU multi-card", "reason": "not tested this round (GPU resource policy); not a technical gap", "alternative": "-n 1 / -n 2 single-card verified"}
+  ]
+}

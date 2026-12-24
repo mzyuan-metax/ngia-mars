@@ -1,0 +1,8 @@
+tool,parameter,short,value_range,default,supported,verification
+makeDB,--fasta,-f,file_path,required,1,byte-identical makeDB output (25000 sequences)
+makeDB,--packed,-p,output_path,required,1,byte-identical output vs author gene.packed
+makeDB,--type,-t,0|1,0,1,gene path byte-identical; protein path run on synthetic sample
+cluster,--packed,-p,file_path,required,1,author gene.packed input verified
+cluster,--result,-r,output_path,required,1,byte-identical result vs author result.txt
+cluster,--similarity,-s,0.1-1.0,0.9,1,s=0.95 verified (mode 0 and mode 1)
+cluster,--mode,-m,0|1,0,1,mode 0 and mode 1 both byte-identical to author result

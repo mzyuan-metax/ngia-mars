@@ -1,0 +1,23 @@
+# 真机运行日志摘录（Mars GPU 单卡，mpirun -n 1，2026-12-24）
+# makeDB（-t 1 蛋白路径）：
+fasta:		protein.fasta
+packed:		protein.packed
+type:		1 (0:gene 1:protein)
+find 5 sequences
+longest:	200
+shortest:	60
+pack 5 sequences
+total:		0.000985252 seconds.
+# cluster（-m 0，entropy=5 路径）：
+reads:		5
+longest:	200
+shortest:	60
+type:		1 (0:gene 1:protein)
+kLength:	18
+cluster:	3
+0.160641 seconds.
+# 期望结构：3 簇 {seqA,seqA2} {seqB,seqB2} {seqC}——代表=seqA(0)/seqB(2)/seqC(4) 全对
+# mode 0 与 mode 1 结果一致（cmp PASS）；解码 roundtrip：seqA 精确、seqC 大小写
+# 不敏感一致（上游 5-bit 编码大小写不敏感设计）
+# 结果文件 sha256：
+#   dbe9a05b6d7d312a753af91863b9240177221bb9910c21009924263790a355ae

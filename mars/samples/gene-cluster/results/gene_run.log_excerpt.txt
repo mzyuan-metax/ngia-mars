@@ -1,0 +1,17 @@
+# 真机运行日志摘录（Mars GPU 单卡，mpirun -n 1，2026-12-24）
+# 完整复现：bash mars/tests/run_tests.sh（T1/T2/T3）或本目录 run.sh
+packed:		../../data/gene.packed
+result:		result.txt
+similarlity:	0.95
+mode:		0 (0:fast 1:precise)
+reads:		25000
+longest:	1587
+shortest:	1251
+type:		0 (0:gene 1:protein)
+kLength:	14
+cluster:	2990
+16.2503 seconds.
+# 结果文件 sha256（与作者 data/result.txt 一致）：
+#   85d8abc1c25c6367a64e789ec14bd43b0d3faf614e33d0636d2f6fbe2c819c65
+# makeDB 打包文件 sha256（与作者 data/gene.packed 一致）：
+#   7eaf0db0394b683953babb0b45e8e962cb8770e248ddde3308f9f407600ad388
