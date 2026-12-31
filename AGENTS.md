@@ -163,6 +163,13 @@ OpenMPI（libmpi.so.40.40.8），g++ 11.4，cu-bridge（nvcc→cucc→htcc），
   测试代码见 `mars/tests/`（一键复现 `bash mars/tests/run_tests.sh`）；覆盖率总结
   同步至 README「功能」节（算子 15/15、API 15/15、CLI 7/7，均 100%）。
 
+### 审计记录
+
+| 日期 | 场景 | 对象 | 结论 | 命中/误报定性 | 处理 |
+|---|---|---|---|---|---|
+| 2027-01-01 | 全树红线（audit.sh） | README 规范化轮（中英双版） | PASS（零真命中，误报已定性） | 禁串检查 10 命中 + X 系型号检查 20 命中，全部位于上游作者样例数据 `data/gene.fasta` / `data/result.txt`（NCBI 序列头：菌种名 *Streptococcus/Porphyromonas/Neisseria macacae* 含 "maca" 子串、菌株名 "str. X341" 等、NCBI 登录号 X58302.1）——自然词/科学命名误报，同型先例：Whatchamacallit（maca 子串）、X60/X100/X200（上游文档 CPU 核名）；数据文件为字节对拍验证 oracle，不得改动 | 定性放行留痕；不修改 audit.sh 规则（规则性改动须审批闸） |
+| 2027-01-01 | 文本审计（audit.sh --text） | commit `docs: add Chinese README and normalize structure` | PASS | 零命中（无版本号/厂商标识/GPU 型号） | — |
+
 ## 7. 已知限制 / 边界
 
 - **领域定位**：niche 生信工具（基因/蛋白序列去冗余聚类）；价值取决于用户需求面。
